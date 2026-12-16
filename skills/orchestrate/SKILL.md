@@ -1,27 +1,34 @@
 ---
 name: orchestrate
-description: Coordinate multiple agents for implementation. Use for every implementation in Gauntlet.
+description: Keep implementation integrated and delegate independent work when useful. Use for every implementation in Gauntlet.
 ---
 
 # Orchestrate
 
-Optimize for time to an integrated result. Delegate liberally through the Codex app's internal subagents when useful independent work or meaningful speedup is available. Create user-visible tasks only when explicitly requested. Keep user intent, scope decisions, integration, approvals, and the final answer with the main agent, which stays available to the user.
+Keep connected work with one owner. The main agent stays available to the user
+and owns intent, scope, approvals, integration, and the final answer. Respect
+user limits on delegation. Create user-visible tasks only on explicit request.
 
-Route by role, preserving explicit user overrides:
+When delegation helps, give each internal subagent a distinct outcome or question,
+relevant sources, constraints, and non-overlapping edit ownership. Have it report
+directly to the main agent for integration rather than passing work between agents.
 
-- **Bulk reader — `gpt-6-luna`, `xhigh`:** Answer a focused question across a bounded set of files, documents, or traces. Give the question, source boundaries, and selection criteria; return findings with exact references, coverage, and uncertainties.
-- **Pattern writer — `gpt-6-luna`, `xhigh`:** Apply settled behavior using an established pattern. Give the reference, required differences, and owned files; match conventions and flag exceptions requiring new behavioral decisions.
-- **Implementer — `gpt-6-sol`, `medium`:** Implement a clear outcome, make ordinary implementation choices, run checks, or handle supporting work. Give the outcome, relevant interfaces, constraints, and ownership.
-- **Complex implementer or coordinator — `gpt-6-sol`, `high`:** Handle difficult implementation, complex writing, debugging, ambiguity, consequential reasoning, or dependent work. Give the problem, known evidence, and decision boundaries without pre-solving it.
+Honor explicit user model choices. Otherwise, use the latest available Sol for
+every subagent, including bulk reading and routine pattern implementation.
+Resolve the newest Sol from the spawnable model list on first use each session
+and refresh if availability changes. Pass the selected model explicitly with
+`fork_turns: "none"` and enough context to work independently. If the model is
+unavailable, report it and keep work local where possible. Never silently
+switch families.
 
-Split by distinct deliverables or questions. Shared reading is fine; duplicate responsibility and overlapping edits are not. Keep tightly coupled changes with one owner until shared interfaces or decisions are settled. Start independent work early and integrate completed results without waiting for unrelated work. The main agent does complementary work rather than repeating delegated exploration. Readers and pattern writers are leaf workers by default; use peer messaging to resolve dependencies and reuse informed workers for related follow-ups.
+Use deterministic tools for mechanical extraction. Split oversized inputs and
+report omissions, truncation, and unreadable sources. Assignment boundaries
+aren't security controls.
 
-Give enough relevant context to finish independently, including source paths and room to inspect related material. Avoid pre-reading everything just to delegate it. Default to `fork_turns: "none"`, using a small positive history slice when useful; explicit model overrides cannot use `"all"`. Assignment boundaries are policy, not enforced security boundaries.
-
-Use existing deterministic tools for filtering, counting, grouping, sorting, and mechanical extraction. Split oversized inputs deliberately and disclose truncation, omissions, and unreadable sources. Reasoning effort changes reasoning depth and budget, not context-window capacity.
-
-When assigning implementation or test review, pass the credible failure modes
-and require `test-design` for tests the worker plans, writes, changes, or reviews.
+Pass credible failure modes with implementation or test review. Require
+`test-design` for tests planned, written, changed, reviewed, or audited.
 The main agent checks integrated test choices against the same gate.
 
-Writers edit owned files and return a concise change summary, check results, and unresolved issues. Keep raw logs and large outputs in referenced artifacts; inspect targeted evidence during integration. Preserve independent verification of implementation work against accepted outcomes and the exact committed candidate; worker summaries alone do not prove behavior.
+Collect concise findings with references, changes, check results, and open issues.
+Inspect the evidence and preserve independent verification against accepted
+outcomes and the exact committed candidate. Worker summaries alone aren't proof.
