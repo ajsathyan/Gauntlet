@@ -1,18 +1,16 @@
 # <img src="docs/assets/gauntlet.svg" width="40" height="40" alt="" align="middle"> Gauntlet
 
-Gauntlet is a set of instructions I use to build and ship software with Codex, an AI coding agent.
+**Software factories should automate bounded execution, not the judgment of what good looks like.**
+
+Gauntlet is my personal workflow for building software with Codex.
 
 [How I use it today](#how-i-use-it-today) · [Try it](#try-it)
 
 ## I built a software factory. Then deleted most of it.
 
+I wanted to see how much of software development I could automate, from defining a feature to shipping it.
+
 In July 2026, Gauntlet broke each feature into tickets and assigned them to AI agents to build and review.
-
-**I couldn’t rely on the models to define “done.”** The requirements they wrote weren’t always sharp enough to meet the quality bar I was used to.
-
-All the scaffolding I’d built to keep the agents on track relied on a definition of done they could change without telling me. Once the automated loop got going, the agents could do considerably more or less than made sense.
-
-So I scrapped the ticket system. Now I work out what “done” means up front. If that changes, I want to know before the work continues.
 
 <details>
 <summary>The original dashboard</summary>
@@ -23,9 +21,15 @@ So I scrapped the ticket system. Now I work out what “done” means up front. 
 
 </details>
 
+**I couldn’t rely on the models to define “done.”** The requirements they wrote weren’t always sharp enough to meet the quality bar I was used to.
+
+All the scaffolding I’d built to keep the agents on track relied on a definition of done they could change without telling me. Once the automated loop got going, the agents could do considerably more or less than made sense.
+
 ## Was Gauntlet worth the extra work?
 
-I benchmarked Codex with and without Gauntlet on eight tasks that July. **With Gauntlet, the agents used 76% more tokens and took more than twice as long, with no improvement in the pass rate.**
+I benchmarked Codex with and without Gauntlet on eight tasks that July.
+
+**With Gauntlet, the agents used 76% more tokens and took more than twice as long, with no improvement in the pass rate.**
 
 <details>
 <summary>What I compared</summary>
@@ -39,15 +43,21 @@ I benchmarked Codex with and without Gauntlet on eight tasks that July. **With G
 
 </details>
 
-By September, I’d removed the Python program, the installer and the command line tool.
+By September, I’d scrapped the ticket system, the Python program, the installer and the command line tool.
+
+**What I kept was my way of working.**
 
 ## How I use it today
 
-Gauntlet runs on Codex. It’s [a page of instructions](router/AGENTS.md) and [six skills](skills/).
+Gauntlet is now [a page of instructions](router/AGENTS.md) and [six skills](skills/) that run on Codex.
 
-I spend time up front defining the requirements. Once we agree on what “done” means, Gauntlet coordinates the work, tests the flows that could break and commits each change separately.
+I spend time up front defining the requirements and agreeing on what “done” means. If that changes, I want to know before the work continues.
 
-**It stops at verified local commits.** I decide when to push, open a pull request, merge or deploy. I prefer a short final response covering assumptions, decisions, what changed and what’s still unverified.
+Gauntlet takes over the execution. It coordinates agents, tests critical user flows and edge cases, verifies the finished work against the requirements and commits each change separately.
+
+**It stops at verified local commits.** I decide when to push, open a pull request, merge or deploy.
+
+I prefer a short final response covering assumptions, decisions, what changed and what’s still unverified.
 
 <details>
 <summary>What I leave to Gauntlet</summary>
@@ -56,7 +66,8 @@ I spend time up front defining the requirements. Once we agree on what “done�
 - [Orchestrate](skills/orchestrate/SKILL.md) divides independent work between agents and keeps one responsible for the result.
 - [Test Design](skills/test-design/SKILL.md) selects a Lite, Balanced or Full suite based on what could break for users.
 - [Verify](skills/verify/SKILL.md) checks the finished work against what we agreed on.
-- [Land](skills/land/SKILL.md) handles the GitHub steps I ask for. [Ship](skills/ship/SKILL.md) follows a rollout when asked and reports what it can verify in production.
+- [Land](skills/land/SKILL.md) handles the GitHub steps I ask for.
+- [Ship](skills/ship/SKILL.md) follows a rollout when asked and reports what it can verify in production.
 
 </details>
 
