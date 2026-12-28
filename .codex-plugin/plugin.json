@@ -1,9 +1,9 @@
 {
   "name": "gauntlet",
-  "version": "3.0.0",
-  "description": "A markdown-only implementation and release workflow for Codex.",
+  "version": "4.0.0",
+  "description": "My Codex workflow for defining what done means, testing critical user flows and committing changes locally.",
   "author": {
-    "name": "AJS Sathyan",
+    "name": "Akhil J Sathyan",
     "url": "https://github.com/ajsathyan"
   },
   "homepage": "https://github.com/ajsathyan/Gauntlet",
@@ -11,7 +11,6 @@
   "license": "MIT",
   "keywords": [
     "codex",
-    "gpt-5.6-sol",
     "product",
     "engineering",
     "verification",
@@ -20,9 +19,9 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Gauntlet",
-    "shortDescription": "Markdown-only Codex workflow",
-    "longDescription": "Proportional planning, orchestrated implementation, independent Verify, native GitHub landing, and explicit deployment accounting for Codex.",
-    "developerName": "AJS Sathyan",
+    "shortDescription": "A commit-first workflow for Codex",
+    "longDescription": "Agree on requirements, coordinate agents, test critical flows and verify local commits. Publish only when requested.",
+    "developerName": "Akhil J Sathyan",
     "category": "Productivity",
     "capabilities": [
       "Read",
@@ -34,6 +33,6 @@
       "Implement this accepted change and prove the result.",
       "Audit this workflow and prioritize the material findings."
     ],
-    "brandColor": "#111827"
+    "brandColor": "#FFB530"
   }
 }

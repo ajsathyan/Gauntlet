@@ -11,8 +11,8 @@ Use native deterministic tools for mechanical facts. Text presence, populated
 fields, and self-reports are structural evidence only. Prefer the cheapest
 observable oracle that rejects a plausible wrong implementation.
 
-Subagents are opt-in for AJS. Do not add profile selection, token audits, durable
-queues, or role handoffs. Extra documents, ledgers, specialists, and exact-design
+Respect delegation limits and keep one owner for the integrated result.
+Do not add profile selection, token audits, durable queues, or role handoffs. Extra documents, ledgers, specialists, and exact-design
 contracts are conditional on concrete consequence or repeated failure.
 
 Remove stale examples, aliases, snapshots, compatibility paths, and generated

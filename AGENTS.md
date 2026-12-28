@@ -1,7 +1,7 @@
 # Gauntlet Contributor Guide
 
 Gauntlet is a markdown-only product, proof, and release workflow for Codex. Its
-operational surface is the short global policy in `router/AGENTS.md` plus the eleven
+operational surface is the short global policy in `router/AGENTS.md` plus the six
 skill packages in `skills/`.
 
 ## Invariants
@@ -15,11 +15,13 @@ skill packages in `skills/`.
   tests are planned, written, changed, reviewed, or audited.
 - Verify observable behavior against an exact candidate commit, tree, and checked
   base. Instructions and self-reports are not authenticated enforcement.
-- Land with native `git` and `gh`, only after independent Verify passes. Preserve
+- Stop at verified local commits unless asked to go further.
+- Use Land for requested GitHub steps with native `git` and `gh`, only after
+  independent Verify passes. Preserve
   established PR sections, required checks, blocking reviews, drift checks, and
   safe cleanup.
-- Ship only observes declared deployment and monitoring paths already triggered
-  by the merge.
+- Ship only observes requested, declared deployment and monitoring paths
+  already triggered by the merge.
 
 Gauntlet intentionally has no custom CLI, library, installer, manifest, receipt,
 hook, evaluator, or workflow daemon. Do not reintroduce executable enforcement or

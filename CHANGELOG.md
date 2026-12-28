@@ -1,14 +1,16 @@
 # Changelog
 
-## Unreleased
+## 4.0.0 - 2026-12-28
 
-- Make Gauntlet markdown-only: one editable global policy block and ten skills.
-- Replace the custom Land CLI and JSON verification handoff with concise native
-  `git`/`gh` procedures and revision-bound evidence.
-- Remove the runtime libraries, installer, manifests, receipts, hook runner,
-  security-review launcher, Python packaging, CI job, and all evaluation tooling.
-- Document a manual cutover that preserves personal instructions, unrelated
-  skills, unrelated hooks, and dirty work.
+- Stop at verified local commits. Remote actions require explicit scope;
+  a PR request stops at the PR. Observe rollouts only when asked.
+- Consolidate the workflow into six Markdown skills. Fold the six-perspective
+  review into Design, add personal design and model preferences, and choose
+  Lite, Balanced or Full tests by risk to user journeys.
+- Prefer final responses that explain assumptions, decisions, delivered changes
+  and verification gaps.
+- Replace the runtime and installer with editable instructions and native Git.
+  See [installation and upgrades](README.md#install-gauntlet).
 
 ## 3.0.0 - 2026-07-27
 
