@@ -1,11 +1,10 @@
 # GitHub Discipline
 
-The default path is:
-
-```text
-accepted scope -> coherent candidate commit -> independent exact Verify
--> ready PR -> direct merge -> landed proof -> declared deployment observation
-```
+Commit locally and verify by default. Invoke [Land](../skills/land/SKILL.md)
+only for requested remote steps. A push does not authorize a PR. A PR request
+includes the necessary push, not a merge. Only merge on explicit request.
+Check for deployment side effects before any remote step. Stop unless those
+effects are authorized.
 
 Verify reports the repository, candidate commit, tree, and checked base in plain
 language or a Markdown table. Land checks those objects again with native Git.
@@ -29,14 +28,14 @@ Pull requests use the established Problem, Solution, Changelog, and Testing
 sections, plus Security / Risk when material. Testing prose points to evidence;
 it is not proof. The PR Changelog section never forces a `CHANGELOG.md` edit.
 
-Only repository-required checks and blocking reviews stop Land. No required
-checks means CI is not required. Delete a remote branch only with an
+For an authorized merge, wait only for required checks and blocking reviews.
+No required checks means CI is not required. Delete a remote branch only with an
 expected-object-ID lease so an intervening update makes deletion fail. Recheck
 local status and the local ref immediately before cleanup. Remove only refs and
 worktrees whose exact tip is represented by the landed revision, and preserve
 dirty paths, unique commits, branch drift, and unrelated worktrees.
 
-Ship begins after Land confirms the merge. It observes configured deployments
-already triggered by that merge; it does not dispatch CI or deployment workflows.
+Use [Ship](../skills/ship/SKILL.md) only for requested rollout observation.
+It observes configured deployments already triggered by the merge; it does not dispatch CI or deployment workflows.
 No declared deployment is `Not configured`. Missing attributable deployment or
 production evidence is `Cannot verify`, never inferred health.

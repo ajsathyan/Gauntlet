@@ -1,45 +1,30 @@
 ---
 name: design
-description: Resolve material product decisions, run the six-lens review, and obtain acceptance before non-trivial implementation.
+description: Agree on consequential requirements, quality and product decisions before building.
 ---
 
 # Design
 
-Turn material work into one accepted outcome contract. A bounded Normal Request
-and research-only work do not use this gate.
+Before building, agree on who the change is for, what they should be able to do, the
+edge cases that matter, what must stay unchanged and how we’ll know it works. Use my
+brief when it already covers these. Otherwise give me one concise `Acceptance` section
+in delivery phases. Get agreement once, not per phase.
 
-## Shape the contract
+Review the proposal from product, engineering, design, analytics, QA and performance
+perspectives. Show every material recommendation before acting. Explain any inapplicable
+perspective. Revisit affected perspectives and get my agreement if the outcome changes.
 
-1. Read the request, repository evidence, current behavior, and prior decisions.
-2. Compare only materially different approaches and record the selected tradeoff.
-3. Resolve observable outcomes, user-visible states, edge cases, authority, and
-   behavior that must remain unchanged.
-4. Use a complete user task as Design when it already resolves those points.
-   Otherwise present one concise Design with an `Acceptance` section in the
-   conversation.
-5. Run the `adversarial-reviewer` six-lens pass against the exact final contract.
-6. Show every material recommendation before implementation. Record `accepted`,
-   `rejected`, `deferred`, or `omitted` with a reason.
-7. Present Acceptance in delivery phases for readability, not extra gates.
-   Require the user to accept the exact `Acceptance` section once. A semantic edit
-   reruns affected lenses and requires acceptance of the revised section.
+For UI work, read the project’s design guide, approved examples and existing interface.
+Use these personal defaults where the project leaves room for judgment:
 
-Ask only when an answer changes scope, behavior, authority, risk, cost, or an
-external effect and cannot be resolved from evidence. Review advice is not
-implementation authority.
+- Make the main decision and its consequences clear without requiring interaction. Reward exploration with more detail.
+- Show only what the current state supports. Give each message a job. Don’t invent actions, data or reassurance.
+- Choose density for the task. Keep everyday actions easy to scan and supporting evidence easy to inspect.
+- Inspect the complete flow on relevant screen sizes, including partial data, errors and recovery.
+- Use motion to explain a change or reward curiosity. Consult relevant design and animation skills for motion, gestures and accessibility when applicable.
 
-## Authority
+Keep project-specific corrections with that project. Propose recurring preferences with
+the reason behind them. Save only what I approve.
 
-Acceptance authorizes the scoped implementation, verification, commit, push,
-pull request, merge, ordinary declared deployment, and monitoring. Explicit
-narrower limits win. Carry that authority forward without routine reapproval.
-Stop for an unexpected destructive, credential,
-migration, privacy, security, data-loss, or production effect.
-
-## Output
-
-Return the selected tradeoff, exact Acceptance, review recommendations and
-dispositions, and unresolved limits.
-
-Complete when the exact final Acceptance has received all six lenses and the user
-has accepted it.
+Approval covers local work and verification only. Publication and production effects
+need separate authority.

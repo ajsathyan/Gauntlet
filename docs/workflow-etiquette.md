@@ -9,15 +9,12 @@ Design, Analytics, QA, and Performance lenses. Show material recommendations;
 never adopt them silently. A lens may be `Not applicable` with a reason. Ask only
 when a choice changes behavior, scope, authority, risk, cost, or external effects.
 
-Plans are ephemeral. Preserve unrelated work and use `orchestrate` to delegate
-useful independent work; respect explicit user limits on delegation.
-Commit a coherent candidate before exact-revision Verify.
+Keep plans temporary. Commit independently reviewable changes locally. Verify
+the integrated result. Stop there unless asked to go further. Stop for
+unexpected destructive, credential, migration, privacy, security, data-loss or
+production effects.
 
-Accepted scope authorizes routine implementation, verification, commit, push, PR,
-direct merge, declared deployment, and monitoring. Explicit narrower limits win.
-Stop for unexpected destructive, credential, migration, privacy, security,
-data-loss, or production effects.
-
-Report implemented, committed, pushed, merged, deployed, and production-proved
-states separately. Surface changed judgment, risk, blockers, evidence limits, and
-user decisions; keep routine mechanics quiet.
+I prefer a short final response with the assumptions that mattered, decisions
+and reasons, what was delivered and how it was checked. State any gaps. Include
+relevant commits and PRs. Never imply that local work was published or that a
+deployment proves the feature works.

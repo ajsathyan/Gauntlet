@@ -1,43 +1,22 @@
 ---
 name: orchestrate
-description: Keep implementation integrated and delegate independent work when useful. Use for every implementation in Gauntlet.
+description: Coordinate implementation and delegation while keeping one owner for the finished result.
 ---
 
 # Orchestrate
 
-Keep connected work with one owner. The main agent stays available to the user
-and owns intent, scope, approvals, integration, and the final answer. Respect
-user limits on delegation. Create user-visible tasks only on explicit request.
+Keep one agent responsible for the outcome. Respect delegation limits. When allowed and
+useful, delegate independent work with non-overlapping edit ownership. Keep connected
+decisions together. Brief agents on my goal, the reasoning behind decisions, what must
+stay unchanged and how to check success. Check the integrated result yourself.
 
-When delegation helps, give each subagent a distinct outcome or question and
-non-overlapping edit ownership. Have it report directly to the main agent.
+Prefer Astra or Sol. For delegated work use the latest available Sol with medium effort
+by default, high for complex dependencies or substantial ambiguity. Honor my explicit
+choices. If unavailable, tell me and keep the work local where possible.
 
-Brief for judgment, not just execution. Explain the user's goal, how the work
-fits into the whole, what must stay unchanged, and how to observe success.
-Share relevant preferences, decisions and their rationale, and concrete
-references where useful. Leave implementation choices open within those
-bounds. Skip unrelated history.
+Pass on relevant failure modes and use `test-design` for test work. Keep each coherent
+change and its tests in one local commit. Verify the integrated result independently of
+worker summaries.
 
-Honor explicit user model and effort choices. By default, use the latest Sol for
-every subagent, including bulk reading and routine pattern implementation.
-Resolve the newest Sol from the spawnable model list on first use each session
-and refresh if availability changes. If the model is unavailable, report it
-and keep work local where possible. Never silently switch families.
-
-Pass the model and `reasoning_effort` explicitly with `fork_turns: "none"`.
-Default to `medium`. Use `high` for substantial ambiguity, difficult reasoning,
-or complex dependencies. Use higher effort only at the user's explicit request.
-
-Use deterministic tools for mechanical extraction. Split oversized inputs and
-report omissions, truncation, and unreadable sources. Assignment boundaries
-aren't security controls.
-
-Pass credible failure modes with implementation or test review. Require
-`test-design` for tests planned, written, changed, reviewed, or audited.
-The main agent checks integrated test choices against the same gate.
-
-Collect concise findings with references, changes, check results, and open issues.
-Check the assembled result against the user's intent, especially where parts
-interact. Inspect the evidence and preserve independent verification against
-accepted outcomes and the exact committed candidate. Worker summaries alone
-aren't proof.
+In the final response, I prefer the material assumptions, decisions and reasons, actual
+delivered changes, evidence and remaining limits. Don’t just repeat the plan.
