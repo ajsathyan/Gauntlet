@@ -4,7 +4,7 @@ Gauntlet is a set of instructions I use to build and ship software with Codex, a
 
 [How I use it today](#how-i-use-it-today) · [Try it](#try-it)
 
-## I built a software factory. Then I deleted most of it.
+## I built a software factory. Then deleted most of it.
 
 In July 2026, Gauntlet broke each feature into tickets and assigned them to AI agents to build and review.
 

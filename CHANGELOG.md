@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.0.0 - 2026-12-28
 
 - Stop at verified local commits. Remote actions require explicit scope;
   a PR request stops at the PR. Observe rollouts only when asked.
